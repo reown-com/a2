@@ -50,6 +50,8 @@ pub enum PushType {
     /// The push type for notifications that provide information about updates to
     /// your application’s push to talk services.
     PushToTalk,
+    /// The push type for WidgetKit push notifications that reload widgets.
+    Widgets,
 }
 
 impl fmt::Display for PushType {
@@ -63,6 +65,7 @@ impl fmt::Display for PushType {
             PushType::Mdm => "mdm",
             PushType::LiveActivity => "liveactivity",
             PushType::PushToTalk => "pushtotalk",
+            PushType::Widgets => "widgets",
         })
     }
 }
@@ -160,5 +163,10 @@ mod tests {
 
         let collapse_id = CollapseId::new(str::from_utf8(&long_string).unwrap());
         assert!(collapse_id.is_err());
+    }
+
+    #[test]
+    fn test_push_type_widgets_display() {
+        assert_eq!("widgets", PushType::Widgets.to_string());
     }
 }
